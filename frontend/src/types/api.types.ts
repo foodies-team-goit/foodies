@@ -101,3 +101,19 @@ export interface FavoriteResponse {
   recipeId: string;
   isFavorite: boolean;
 }
+
+export interface RecipeIngredientInput {
+  ingredientId: string;
+  measure: string;
+}
+
+export interface RecipeIngredientItem {
+  ingredientId: string;
+  name: string;
+  img: string | null;
+  measure: string;
+}
+
+export interface RecipeDetail extends RecipeItem {
+  ingredients: RecipeIngredientItem[];
+}
