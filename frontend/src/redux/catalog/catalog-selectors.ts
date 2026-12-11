@@ -6,6 +6,7 @@ export const selectAreas = (state: RootState) => state.catalog.areas;
 export const selectIngredients = (state: RootState) => state.catalog.ingredients;
 export const selectTestimonials = (state: RootState) => state.catalog.testimonials;
 export const selectCatalogLoading = (state: RootState) => state.catalog.isLoading;
+export const selectCatalogError = (state: RootState) => state.catalog.error;
 
 export const selectIngredientOptions = createSelector([selectIngredients], (ingredients) =>
   ingredients.map(({ id, name }) => ({
@@ -16,6 +17,13 @@ export const selectIngredientOptions = createSelector([selectIngredients], (ingr
 
 export const selectAreaOptions = createSelector([selectAreas], (areas) =>
   areas.map(({ id, name }) => ({
+    value: id,
+    label: name,
+  })),
+);
+
+export const selectCategoryOptions = createSelector([selectCategories], (categories) =>
+  categories.map(({ id, name }) => ({
     value: id,
     label: name,
   })),
