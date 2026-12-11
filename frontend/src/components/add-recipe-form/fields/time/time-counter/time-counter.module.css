@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.value {
+  min-width: 44px;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-main);
+}

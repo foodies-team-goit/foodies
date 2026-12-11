@@ -1,0 +1,65 @@
+.base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.base:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.iconButton {
+  composes: base;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-gray);
+  background: transparent;
+  color: var(--color-main);
+  flex-shrink: 0;
+}
+
+.outline {
+  composes: base;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--color-gray);
+  background: transparent;
+  color: var(--color-main);
+  align-self: flex-start;
+}
+
+.primary {
+  composes: base;
+  height: 48px;
+  padding: 0 32px;
+  border: none;
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.primary:not(:disabled):hover,
+.outline:not(:disabled):hover,
+.iconButton:not(:disabled):hover {
+  opacity: var(--hover-opacity);
+}
+
+.base:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}

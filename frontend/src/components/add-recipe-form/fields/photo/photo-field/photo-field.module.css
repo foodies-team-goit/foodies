@@ -1,0 +1,67 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.uploadButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 200px;
+  padding: 16px;
+  border: 1px dashed var(--color-gray);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-main);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  max-width: 343px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.changeButton {
+  align-self: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-main);
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.uploadButton:focus-visible,
+.changeButton:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  letter-spacing: -0.02em;
+  color: var(--color-error);
+}
