@@ -11,10 +11,10 @@
   gap: 32px;
 }
 
-.group {
+.nameGroup {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 10px;
 }
 
 .metaGroup {
