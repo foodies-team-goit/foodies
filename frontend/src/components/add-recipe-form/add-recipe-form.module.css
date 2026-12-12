@@ -5,25 +5,31 @@
   width: 100%;
 }
 
-.content {
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.fields {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
-.nameGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.metaGroup {
+.nameFields {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.actions {
+.attributes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formActions {
   display: flex;
   align-items: center;
   gap: 8px;

@@ -4,7 +4,6 @@
 
 .selectWrapper :global(.foodies-select__control) {
   min-height: 48px;
-  padding: 0 10px 0 14px;
   border: 1px solid rgba(5, 5, 5, 0.12);
   border-radius: 30px;
   background-color: var(--color-white);

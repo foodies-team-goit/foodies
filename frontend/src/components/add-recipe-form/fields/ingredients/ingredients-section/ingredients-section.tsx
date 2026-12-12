@@ -12,10 +12,10 @@ interface IngredientsSectionProps {
 
 export function IngredientsSection({ options, details, resetSignal }: IngredientsSectionProps) {
   return (
-    <section className={css.section}>
-      <h3 className={css.title}>Ingredients</h3>
+    <fieldset className={css.section}>
+      <legend className={css.title}>Ingredients</legend>
       <IngredientEditor options={options} resetSignal={resetSignal} />
       <IngredientList details={details} />
-    </section>
+    </fieldset>
   );
 }

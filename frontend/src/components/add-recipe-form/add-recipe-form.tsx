@@ -63,48 +63,50 @@ export default function AddRecipeForm({
       onReset={() => setResetSignal((value) => value + 1)}
     >
       <Form className={css.form} noValidate>
-        <div className={css.content}>
-          <PhotoField resetSignal={resetSignal} />
+        <PhotoField resetSignal={resetSignal} />
 
-          <div className={css.nameGroup}>
-            <TextField
-              name="title"
-              label="Name"
-              variant="plain"
-              placeholder="The name of the recipe"
-            />
-            <TextareaField
-              name="description"
-              label="Short description"
-              rows={1}
-              maxLength={DESCRIPTION_MAX}
-              placeholder="Enter a description of the dish"
-            />
+        <div className={css.formBody}>
+          <div className={css.fields}>
+            <div className={css.nameFields}>
+              <TextField
+                name="title"
+                label="Name"
+                variant="plain"
+                placeholder="The name of the recipe"
+              />
+              <TextareaField
+                name="description"
+                label="Short description"
+                rows={1}
+                maxLength={DESCRIPTION_MAX}
+                placeholder="Enter a description of the dish"
+              />
+            </div>
+
+            <div className={css.attributes}>
+              <SelectField
+                name="categoryId"
+                label="Category"
+                options={categoryOptions}
+                placeholder="Select a category"
+              />
+
+              <TimeCounter />
+
+              <SelectField
+                name="areaId"
+                label="Area"
+                options={areaOptions}
+                placeholder="Area"
+              />
+
+              <IngredientsSection
+                options={ingredientOptions}
+                details={ingredientById}
+                resetSignal={resetSignal}
+              />
+            </div>
           </div>
-
-          <div className={css.metaGroup}>
-            <SelectField
-              name="categoryId"
-              label="Category"
-              options={categoryOptions}
-              placeholder="Select a category"
-            />
-
-            <TimeCounter />
-          </div>
-
-          <SelectField
-            name="areaId"
-            label="Area"
-            options={areaOptions}
-            placeholder="Area"
-          />
-
-          <IngredientsSection
-            options={ingredientOptions}
-            details={ingredientById}
-            resetSignal={resetSignal}
-          />
 
           <TextareaField
             name="instructions"
@@ -115,7 +117,7 @@ export default function AddRecipeForm({
           />
         </div>
 
-        <div className={css.actions}>
+        <div className={css.formActions}>
           <FormActions />
         </div>
       </Form>
