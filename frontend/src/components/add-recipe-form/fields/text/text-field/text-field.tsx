@@ -2,30 +2,43 @@ import { useFormikContext } from 'formik';
 import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
 import css from '../../shared/field.module.css';
 
+type TextFieldVariant = 'plain' | 'boxed';
+
 interface TextFieldProps {
   name: 'title';
   label: string;
   placeholder?: string;
+  variant?: TextFieldVariant;
 }
 
-export function TextField({ name, label, placeholder }: TextFieldProps) {
-  const { getFieldProps, getFieldMeta } = useFormikContext<AddRecipeFormValues>();
+export function TextField({
+  name,
+  label,
+  placeholder,
+  variant = 'plain',
+}: TextFieldProps) {
+  const { getFieldProps, getFieldMeta, submitCount } = useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta(name);
+  const inputId = `recipe-${name}`;
+  const isPlain = variant === 'plain';
 
   return (
     <div className={css.field}>
-      <label className={css.label} htmlFor={`recipe-${name}`}>
+      <label
+        className={isPlain ? 'visually-hidden' : css.label}
+        htmlFor={inputId}
+      >
         {label}
       </label>
       <input
         {...getFieldProps(name)}
-        className={css.control}
-        id={`recipe-${name}`}
+        id={inputId}
+        className={isPlain ? css.titleInput : css.control}
         type="text"
-        placeholder={placeholder}
-        aria-invalid={Boolean(meta.touched && meta.error)}
+        placeholder={placeholder ?? 'The name of the recipe'}
+        aria-invalid={Boolean(submitCount > 0 && meta.error)}
       />
-      {meta.touched && meta.error ? <p className={css.error}>{meta.error}</p> : null}
+      {submitCount > 0 && meta.error ? <p className={css.error}>{meta.error}</p> : null}
     </div>
   );
 }
