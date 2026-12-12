@@ -1,8 +1,10 @@
 .field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
+  padding-bottom: 20px;
 }
 
 .label {
@@ -11,6 +13,81 @@
   line-height: 24px;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  color: var(--color-main);
+}
+
+.titleInput {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-h3-size);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--text-h3-line);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-main);
+}
+
+.titleInput::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+.plainField {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.plainRow {
+  position: relative;
+  display: block;
+}
+
+.plainTextarea {
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  min-height: 20px;
+  max-height: 96px;
+  overflow-y: auto;
+  resize: none;
+  padding-right: 72px;
+  border: none;
+  border-bottom: 1px solid var(--color-gray);
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+  color: var(--color-dark);
+}
+
+.plainTextarea::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+.plainTextarea:focus-visible {
+  outline: none;
+}
+.plainCounter {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  color: var(--color-gray);
+  pointer-events: none;
+}
+
+.counterActive {
   color: var(--color-main);
 }
 
@@ -84,10 +161,13 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--text-body-line);
   letter-spacing: -0.02em;
-  color: var(--color-main);
+  color: var(--color-gray);
 }
 
 .error {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   margin: 0;
   font-size: 12px;
   font-weight: var(--font-weight-medium);

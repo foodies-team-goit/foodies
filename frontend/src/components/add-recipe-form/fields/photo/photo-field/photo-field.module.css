@@ -1,8 +1,10 @@
 .field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
+  padding-bottom: 20px;
 }
 
 .uploadButton {
@@ -24,6 +26,18 @@
   line-height: var(--text-body-line);
   letter-spacing: -0.02em;
   cursor: pointer;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+}
+
+@media screen and (min-width: 768px) {
+  .icon {
+    width: 64px;
+    height: 64px;
+  }
 }
 
 .preview {
@@ -58,6 +72,9 @@
 }
 
 .error {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   margin: 0;
   font-size: 12px;
   font-weight: var(--font-weight-medium);

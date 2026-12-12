@@ -11,7 +11,7 @@ interface SelectFieldProps {
 }
 
 export function SelectField({ name, label, options, placeholder }: SelectFieldProps) {
-  const { values, setFieldValue, setFieldTouched, getFieldMeta } =
+  const { values, setFieldValue, getFieldMeta, submitCount } =
     useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta(name);
   const selected = options.find((option) => option.value === values[name]) ?? null;
@@ -26,10 +26,9 @@ export function SelectField({ name, label, options, placeholder }: SelectFieldPr
         placeholder={placeholder}
         onChange={(option) => {
           void setFieldValue(name, option?.value ?? '');
-          void setFieldTouched(name, true);
         }}
       />
-      {meta.touched && meta.error ? <p className={css.error}>{meta.error}</p> : null}
+      {submitCount > 0 && meta.error ? <p className={css.error}>{meta.error}</p> : null}
     </div>
   );
 }

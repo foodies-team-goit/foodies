@@ -1,13 +1,14 @@
 import { useFormikContext } from 'formik';
 import { Icon } from '../../../../icon/icon';
-import { TIME_MAX, TIME_MIN } from '../../../add-recipe-form.constants';
+import { TIME_MAX, TIME_MIN, TIME_STEP } from '../../../add-recipe-form.constants';
 import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
 import fieldStyles from '../../shared/field.module.css';
 import buttonStyles from '../../shared/button.module.css';
 import css from './time-counter.module.css';
 
 export function TimeCounter() {
-  const { values, setFieldValue, getFieldMeta } = useFormikContext<AddRecipeFormValues>();
+  const { values, setFieldValue, getFieldMeta, submitCount } =
+    useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta('time');
 
   return (
@@ -17,7 +18,7 @@ export function TimeCounter() {
         <button
           type="button"
           className={buttonStyles.iconButton}
-          onClick={() => void setFieldValue('time', Math.max(TIME_MIN, values.time - 1))}
+          onClick={() => void setFieldValue('time', Math.max(TIME_MIN, values.time - TIME_STEP))}
           disabled={values.time <= TIME_MIN}
           aria-label="Decrease cooking time"
         >
@@ -29,13 +30,15 @@ export function TimeCounter() {
         <button
           type="button"
           className={buttonStyles.iconButton}
-          onClick={() => void setFieldValue('time', Math.min(TIME_MAX, values.time + 1))}
+          onClick={() => void setFieldValue('time', Math.min(TIME_MAX, values.time + TIME_STEP))}
           aria-label="Increase cooking time"
         >
           <Icon name="icon-input-plus" width={16} height={16} />
         </button>
       </div>
-      {meta.touched && meta.error ? <p className={fieldStyles.error}>{meta.error}</p> : null}
+      {submitCount > 0 && meta.error ? (
+        <p className={fieldStyles.error}>{meta.error}</p>
+      ) : null}
     </div>
   );
 }

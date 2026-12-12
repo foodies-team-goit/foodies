@@ -9,7 +9,7 @@ interface PhotoFieldProps {
 }
 
 export function PhotoField({ resetSignal }: PhotoFieldProps) {
-  const { setFieldValue, setFieldTouched, getFieldMeta } =
+  const { setFieldValue, getFieldMeta, submitCount } =
     useFormikContext<AddRecipeFormValues>();
   const inputRef = useRef<HTMLInputElement>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -34,7 +34,6 @@ export function PhotoField({ resetSignal }: PhotoFieldProps) {
     if (file) {
       setPreviewUrl(URL.createObjectURL(file));
       void setFieldValue('thumb', file);
-      void setFieldTouched('thumb', true);
     } else {
       setPreviewUrl(null);
       void setFieldValue('thumb', null);
@@ -72,12 +71,12 @@ export function PhotoField({ resetSignal }: PhotoFieldProps) {
           className={css.uploadButton}
           onClick={() => inputRef.current?.click()}
         >
-          <Icon name="icon-upload-photo" width={24} height={24} />
+          <Icon className={css.icon} name="icon-upload-photo" />
           Upload photo
         </button>
       )}
 
-      {meta.touched && meta.error ? <p className={css.error}>{meta.error}</p> : null}
+      {submitCount > 0 && meta.error ? <p className={css.error}>{meta.error}</p> : null}
     </div>
   );
 }

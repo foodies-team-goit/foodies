@@ -66,15 +66,20 @@ export default function AddRecipeForm({
         <div className={css.content}>
           <PhotoField resetSignal={resetSignal} />
 
-          <div className={css.group}>
-            <TextField name="title" label="Name" placeholder="Recipe name" />
-
+          <div className={css.nameGroup}>
+            <TextField
+              name="title"
+              label="Name"
+              variant="plain"
+              placeholder="The name of the recipe"
+            />
             <TextareaField
               name="description"
               label="Short description"
-              placeholder="Enter a description of dish"
+              variant="plain"
               rows={4}
               maxLength={DESCRIPTION_MAX}
+              placeholder="Enter a description of the dish"
             />
           </div>
 

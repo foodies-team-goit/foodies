@@ -14,7 +14,7 @@ interface IngredientEditorProps {
 }
 
 export function IngredientEditor({ options, resetSignal }: IngredientEditorProps) {
-  const { values, setFieldValue, setFieldTouched, getFieldMeta } =
+  const { values, setFieldValue, getFieldMeta, submitCount } =
     useFormikContext<AddRecipeFormValues>();
   const [draft, setDraft] = useState<SelectOption | null>(null);
   const [measure, setMeasure] = useState('');
@@ -38,13 +38,13 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
       ...values.ingredients,
       { ingredientId: draft.value, measure: measure.trim() },
     ]);
-    void setFieldTouched('ingredients', true);
     setDraft(null);
     setMeasure('');
   };
 
   const meta = getFieldMeta('ingredients');
-  const error = meta.touched && typeof meta.error === 'string' ? meta.error : undefined;
+  const error =
+    submitCount > 0 && typeof meta.error === 'string' ? meta.error : undefined;
 
   return (
     <div className={css.editor}>
@@ -69,7 +69,7 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
         onClick={handleAdd}
         disabled={!canAdd}
       >
-        Add ingredient+
+        Add ingredient
         <Icon name="icon-input-plus" width={20} height={20} />
       </button>
       {error ? <p className={css.error}>{error}</p> : null}
