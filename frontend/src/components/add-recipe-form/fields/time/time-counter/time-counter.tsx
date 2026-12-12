@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useFormikContext } from 'formik';
 import { Icon } from '../../../../icon/icon';
 import { TIME_MAX, TIME_MIN, TIME_STEP } from '../../../add-recipe-form.constants';
@@ -7,9 +8,22 @@ import buttonStyles from '../../shared/button.module.css';
 import css from './time-counter.module.css';
 
 export function TimeCounter() {
-  const { values, setFieldValue, getFieldMeta, submitCount } =
+  const { values, setFieldValue, setFieldTouched, getFieldMeta, submitCount } =
     useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta('time');
+  const isActive = Boolean(meta.touched);
+
+  const incrementTime = () => {
+    const nextValue = values.time <= TIME_MIN ? TIME_STEP : values.time + TIME_STEP;
+    void setFieldValue('time', Math.min(TIME_MAX, nextValue));
+    void setFieldTouched('time', true, false);
+  };
+
+  const decrementTime = () => {
+    const nextValue = values.time <= TIME_STEP ? TIME_MIN : values.time - TIME_STEP;
+    void setFieldValue('time', Math.max(TIME_MIN, nextValue));
+    void setFieldTouched('time', true, false);
+  };
 
   return (
     <div className={fieldStyles.field}>
@@ -18,19 +32,21 @@ export function TimeCounter() {
         <button
           type="button"
           className={buttonStyles.iconButton}
-          onClick={() => void setFieldValue('time', Math.max(TIME_MIN, values.time - TIME_STEP))}
+          onClick={decrementTime}
           disabled={values.time <= TIME_MIN}
           aria-label="Decrease cooking time"
         >
           <Icon name="icon-input-minus" width={16} height={16} />
         </button>
 
-        <span className={css.value}>{values.time} min</span>
+        <span className={clsx(css.value, isActive && css.valueActive)}>
+          {values.time} min
+        </span>
 
         <button
           type="button"
           className={buttonStyles.iconButton}
-          onClick={() => void setFieldValue('time', Math.min(TIME_MAX, values.time + TIME_STEP))}
+          onClick={incrementTime}
           aria-label="Increase cooking time"
         >
           <Icon name="icon-input-plus" width={16} height={16} />

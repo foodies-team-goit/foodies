@@ -11,5 +11,9 @@
   line-height: var(--text-body-line);
   letter-spacing: -0.02em;
   text-align: center;
+  color: var(--color-gray);
+}
+
+.valueActive {
   color: var(--color-main);
 }
