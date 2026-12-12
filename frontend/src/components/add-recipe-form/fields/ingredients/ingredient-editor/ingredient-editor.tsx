@@ -56,7 +56,7 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
         placeholder="Add the ingredient"
       />
       <input
-        className={fieldStyles.control}
+        className={fieldStyles.plainInput}
         type="text"
         placeholder="Enter quantity"
         value={measure}

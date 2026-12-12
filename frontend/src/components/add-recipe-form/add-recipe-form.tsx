@@ -76,8 +76,7 @@ export default function AddRecipeForm({
             <TextareaField
               name="description"
               label="Short description"
-              variant="plain"
-              rows={4}
+              rows={1}
               maxLength={DESCRIPTION_MAX}
               placeholder="Enter a description of the dish"
             />
@@ -111,7 +110,7 @@ export default function AddRecipeForm({
             name="instructions"
             label="Recipe preparation"
             placeholder="Describe the cooking process"
-            rows={10}
+            rows={1}
             maxLength={INSTRUCTIONS_MAX}
           />
         </div>
