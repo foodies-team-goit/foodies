@@ -19,7 +19,14 @@ export function SubTitle({
   className,
 }: SubtitleProps) {
   return (
-    <p className={clsx(css.subtitle, css[variant], css[tone], className)}>
+    <p
+      className={clsx(
+        css.subtitle,
+        variant === 'hero' && css.hero,
+        css[tone],
+        className,
+      )}
+    >
       {children}
     </p>
   );
