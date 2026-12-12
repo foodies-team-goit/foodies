@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import clsx from 'clsx';
 import { useFormikContext } from 'formik';
 import { Icon } from '../../../../icon/icon';
 import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
@@ -43,6 +44,7 @@ export function PhotoField({ resetSignal }: PhotoFieldProps) {
   };
 
   const meta = getFieldMeta('thumb');
+  const error = submitCount > 0 && typeof meta.error === 'string' ? meta.error : undefined;
 
   return (
     <div className={css.field}>
@@ -54,29 +56,31 @@ export function PhotoField({ resetSignal }: PhotoFieldProps) {
         hidden
       />
 
-      {previewUrl ? (
-        <>
-          <img className={css.preview} src={previewUrl} alt="Recipe preview" />
-          <button
-            type="button"
-            className={css.changeButton}
-            onClick={() => inputRef.current?.click()}
-          >
-            Upload another photo
-          </button>
-        </>
-      ) : (
-        <button
-          type="button"
-          className={css.uploadButton}
-          onClick={() => inputRef.current?.click()}
-        >
-          <Icon className={css.icon} name="icon-upload-photo" />
-          Upload photo
-        </button>
-      )}
+      <button
+        type="button"
+        className={clsx(css.mediaFrame, error && css.mediaFrameError)}
+        onClick={() => inputRef.current?.click()}
+        aria-label={previewUrl ? 'Replace recipe photo' : 'Upload recipe photo'}
+      >
+        {previewUrl ? (
+          <img className={css.preview} src={previewUrl} alt="" />
+        ) : (
+          <span className={css.placeholder}>
+            <Icon className={css.icon} name="icon-upload-photo" />
+            Upload photo
+          </span>
+        )}
+      </button>
 
-      {submitCount > 0 && meta.error ? <p className={css.error}>{meta.error}</p> : null}
+      <button
+        type="button"
+        className={clsx(css.changeButton, !previewUrl && css.changeButtonHidden)}
+        onClick={() => inputRef.current?.click()}
+      >
+        Upload another photo
+      </button>
+
+      {error ? <p className={css.error}>{error}</p> : null}
     </div>
   );
 }

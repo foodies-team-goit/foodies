@@ -6,24 +6,49 @@
   width: 100%;
 }
 
-.uploadButton {
+.mediaFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 343 / 318;
+  padding: 0;
+  border: 1px dashed var(--color-gray);
+  border-radius: var(--radius-md);
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mediaFrameError {
+  border-color: var(--color-error);
+}
+
+@media screen and (min-width: 768px) {
+  .mediaFrame {
+    aspect-ratio: 704 / 400;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .mediaFrame {
+    max-width: 551px;
+    aspect-ratio: 551 / 400;
+  }
+}
+
+.placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  min-height: 318px;
-  border: 1px dashed var(--color-gray);
-  border-radius: var(--radius-md);
-  background: transparent;
   color: var(--color-main);
   font-family: inherit;
   font-size: var(--text-body-size);
   font-weight: var(--font-weight-medium);
   line-height: var(--text-body-line);
   letter-spacing: -0.02em;
-  cursor: pointer;
 }
 
 .icon {
@@ -41,9 +66,7 @@
 .preview {
   display: block;
   width: 100%;
-  max-width: 343px;
-  aspect-ratio: 1 / 1;
-  border-radius: var(--radius-md);
+  height: 100%;
   object-fit: cover;
 }
 
@@ -60,9 +83,14 @@
   letter-spacing: -0.02em;
   text-decoration: underline;
   cursor: pointer;
+  visibility: visible;
 }
 
-.uploadButton:focus-visible,
+.changeButtonHidden {
+  visibility: hidden;
+}
+
+.mediaFrame:focus-visible,
 .changeButton:focus-visible {
   outline: 2px solid var(--color-main);
   outline-offset: 2px;
