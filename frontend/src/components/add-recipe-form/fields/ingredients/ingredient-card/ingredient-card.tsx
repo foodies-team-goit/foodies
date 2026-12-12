@@ -17,7 +17,9 @@ export function IngredientCard({ ingredient, measure, onRemove }: IngredientCard
         {ingredient?.img ? <img className={css.image} src={ingredient.img} alt={name} /> : null}
       </div>
       <div className={css.info}>
-        <span className={css.name}>{name}</span>
+        <span className={css.name} title={name}>
+          {name}
+        </span>
         <span className={css.measure}>{measure}</span>
       </div>
       <button

@@ -1,15 +1,24 @@
 .card {
+  position: relative;
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
+  height: 75px;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 768px) {
+  .card {
+    height: 90px;
+    gap: 14px;
+  }
 }
 
 .thumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 75px;
-  height: 75px;
   border: 1px solid var(--color-gray);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -19,17 +28,40 @@
 .image {
   width: 55px;
   height: 55px;
+  margin: 9px;
   object-fit: cover;
+}
+
+
+@media screen and (min-width: 768px) {
+  .image {
+    width: 60px;
+    height: 60px;
+    margin: 14px;
+  }
 }
 
 .info {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
+  margin: 16px 21px 16px 0;
+}
+
+
+@media screen and (min-width: 768px) {
+
 }
 
 .name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: var(--text-body-size);
   font-weight: var(--font-weight-medium);
   line-height: var(--text-body-line);
@@ -46,16 +78,13 @@
 }
 
 .remove {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  top: 5px;
+  right: 5px;
   width: 16px;
   height: 16px;
-  margin-left: auto;
-  padding: 0;
-  border: none;
-  background: transparent;
+  /*border: none;*/
+  /*background: transparent;*/
   color: var(--color-main);
   cursor: pointer;
 }

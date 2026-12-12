@@ -5,6 +5,12 @@
   width: 100%;
 }
 
+
+@media screen and (min-width: 1440px) {
+  .form {flex-direction: row}
+}
+
+
 .formBody {
   display: flex;
   flex-direction: column;
