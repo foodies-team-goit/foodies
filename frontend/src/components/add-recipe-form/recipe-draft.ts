@@ -39,26 +39,23 @@ function sanitizeIngredients(value: unknown): RecipeIngredientValue[] {
   });
 }
 
-function sanitizeDraftValues(value: unknown): Partial<AddRecipeFormValues> | null {
+function normalizeRecipeDraft(value: unknown): AddRecipeFormValues | null {
   if (!value || typeof value !== 'object') return null;
 
   const raw = value as Record<string, unknown>;
+  const values: AddRecipeFormValues = { ...addRecipeInitialValues, thumb: null };
 
-  const pickString = (key: string): string | undefined => {
-    const field = raw[key];
-    return typeof field === 'string' ? field : undefined;
-  };
+  if (typeof raw.title === 'string') values.title = raw.title;
+  if (typeof raw.description === 'string') values.description = raw.description;
+  if (typeof raw.categoryId === 'string') values.categoryId = raw.categoryId;
+  if (typeof raw.areaId === 'string') values.areaId = raw.areaId;
+  if (typeof raw.time === 'number' && Number.isFinite(raw.time)) values.time = raw.time;
+  if (Array.isArray(raw.ingredients)) {
+    values.ingredients = sanitizeIngredients(raw.ingredients);
+  }
+  if (typeof raw.instructions === 'string') values.instructions = raw.instructions;
 
-  return {
-    title: pickString('title'),
-    description: pickString('description'),
-    categoryId: pickString('categoryId'),
-    areaId: pickString('areaId'),
-    time:
-      typeof raw.time === 'number' && Number.isFinite(raw.time) ? raw.time : undefined,
-    ingredients: sanitizeIngredients(raw.ingredients),
-    instructions: pickString('instructions'),
-  };
+  return values;
 }
 
 export function loadRecipeDraft(): AddRecipeFormValues | null {
@@ -77,10 +74,10 @@ export function loadRecipeDraft(): AddRecipeFormValues | null {
       return null;
     }
 
-    const values = sanitizeDraftValues(draft.values);
+    const values = normalizeRecipeDraft(draft.values);
     if (!values) return null;
 
-    return { ...addRecipeInitialValues, ...values, thumb: null };
+    return values;
   } catch {
     removeStoredDraft();
     return null;
