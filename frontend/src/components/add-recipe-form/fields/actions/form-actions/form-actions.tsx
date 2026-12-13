@@ -1,6 +1,6 @@
 import { useFormikContext } from 'formik';
 import { Icon } from '../../../../icon/icon';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import { AddRecipeFormValues, addRecipeInitialValues } from '../../../add-recipe-form.schema';
 import buttonStyles from '../../shared/button.module.css';
 
 export function FormActions() {
@@ -11,7 +11,7 @@ export function FormActions() {
       <button
         type="button"
         className={buttonStyles.iconButton}
-        onClick={() => resetForm()}
+        onClick={() => resetForm({ values: addRecipeInitialValues })}
         aria-label="Reset form"
       >
         <Icon name="icon-delete-default"/>

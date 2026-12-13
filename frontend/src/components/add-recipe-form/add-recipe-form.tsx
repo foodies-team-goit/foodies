@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Form, Formik } from 'formik';
 import toast from 'react-hot-toast';
@@ -22,6 +22,8 @@ import {
 } from './add-recipe-form.schema';
 import { DESCRIPTION_MAX, INSTRUCTIONS_MAX } from './add-recipe-form.constants';
 import { buildRecipeFormData } from './add-recipe-form.utils';
+import { clearRecipeDraft, loadRecipeDraft } from './recipe-draft';
+import { RecipeDraftSync } from './recipe-draft-sync';
 import css from './add-recipe-form.module.css';
 
 interface AddRecipeFormProps {
@@ -38,7 +40,16 @@ export default function AddRecipeForm({
                                         ingredientDetails,
                                       }: AddRecipeFormProps) {
   const navigate = useNavigate();
+  const [draft] = useState(loadRecipeDraft);
+  const initialValues = draft ?? addRecipeInitialValues;
+  const restored = Boolean(draft);
   const [resetSignal, setResetSignal] = useState(0);
+
+  useEffect(() => {
+    if (!restored) return;
+
+    toast.success('Draft restored', { id: 'recipe-draft-restored' });
+  }, [restored]);
 
   const ingredientById = useMemo(
     () => new Map(ingredientDetails.map((ingredient) => [ingredient.id, ingredient])),
@@ -48,6 +59,8 @@ export default function AddRecipeForm({
   const handleSubmit = async (values: AddRecipeFormValues) => {
     try {
       const recipe = await recipeApi.createRecipe(buildRecipeFormData(values));
+
+      clearRecipeDraft();
       toast.success('Recipe published');
       navigate(`/recipe/${recipe.id}`);
     } catch (error) {
@@ -57,12 +70,16 @@ export default function AddRecipeForm({
 
   return (
     <Formik<AddRecipeFormValues>
-      initialValues={addRecipeInitialValues}
+      initialValues={initialValues}
       validationSchema={addRecipeSchema}
       onSubmit={handleSubmit}
-      onReset={() => setResetSignal((value) => value + 1)}
+      onReset={() => {
+        clearRecipeDraft();
+        setResetSignal((value) => value + 1);
+      }}
     >
       <Form className={css.form} noValidate>
+        <RecipeDraftSync />
         <PhotoField resetSignal={resetSignal} />
 
         <div className={css.formBody}>

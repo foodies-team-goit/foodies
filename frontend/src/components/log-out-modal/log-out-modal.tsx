@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks/redux-hooks';
 import { selectAuthLoading } from '../../redux/auth/auth-selectors';
 import { logoutUser } from '../../redux/auth/auth-operations';
+import { clearRecipeDraft } from '../add-recipe-form/recipe-draft';
 import { Modal } from '../modal/modal';
 import styles from './log-out-modal.module.css';
 import { useNavigate } from 'react-router-dom';
@@ -18,6 +19,7 @@ export function LogOutModal({ onClose }: LogOutModalProps) {
 
   const handleConfirm = async () => {
     await dispatch(logoutUser());
+    clearRecipeDraft();
     onClose();
     navigate('/');
   };
