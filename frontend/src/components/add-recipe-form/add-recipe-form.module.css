@@ -5,6 +5,28 @@
   width: 100%;
 }
 
+@media screen and (min-width: 1440px) {
+  .form {
+    display: grid;
+    grid-template-columns: 551px minmax(0, 1fr);
+    column-gap: 80px;
+    row-gap: 32px;
+    align-items: start;
+  }
+
+  .formBody {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .formActions {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+
 .formBody {
   display: flex;
   flex-direction: column;
