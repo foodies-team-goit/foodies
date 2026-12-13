@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useFormikContext } from 'formik';
+import type { SelectOption } from '../custom-select/custom-select';
 import type { AddRecipeFormValues } from './add-recipe-form.schema';
 import {
   DRAFT_SAVE_DELAY_MS,
@@ -8,14 +9,54 @@ import {
   saveRecipeDraft,
 } from './recipe-draft';
 
-export function RecipeDraftSync() {
-  const { values, isSubmitting } = useFormikContext<AddRecipeFormValues>();
+interface RecipeDraftSyncProps {
+  categoryOptions: SelectOption[];
+  areaOptions: SelectOption[];
+  ingredientOptions: SelectOption[];
+}
+
+export function RecipeDraftSync({
+  categoryOptions,
+  areaOptions,
+  ingredientOptions,
+}: RecipeDraftSyncProps) {
+  const { values, isSubmitting, setFieldValue } =
+    useFormikContext<AddRecipeFormValues>();
 
   const valuesRef = useRef(values);
   const isSubmittingRef = useRef(isSubmitting);
 
   valuesRef.current = values;
   isSubmittingRef.current = isSubmitting;
+
+  useEffect(() => {
+    if (!categoryOptions.length || !values.categoryId) return;
+
+    if (!categoryOptions.some((option) => option.value === values.categoryId)) {
+      void setFieldValue('categoryId', '');
+    }
+  }, [categoryOptions, setFieldValue, values.categoryId]);
+
+  useEffect(() => {
+    if (!areaOptions.length || !values.areaId) return;
+
+    if (!areaOptions.some((option) => option.value === values.areaId)) {
+      void setFieldValue('areaId', '');
+    }
+  }, [areaOptions, setFieldValue, values.areaId]);
+
+  useEffect(() => {
+    if (!ingredientOptions.length || values.ingredients.length === 0) return;
+
+    const validIds = new Set(ingredientOptions.map((option) => option.value));
+    const nextIngredients = values.ingredients.filter((item) =>
+      validIds.has(item.ingredientId),
+    );
+
+    if (nextIngredients.length !== values.ingredients.length) {
+      void setFieldValue('ingredients', nextIngredients);
+    }
+  }, [ingredientOptions, setFieldValue, values.ingredients]);
 
   useEffect(() => {
     if (isSubmitting) return;

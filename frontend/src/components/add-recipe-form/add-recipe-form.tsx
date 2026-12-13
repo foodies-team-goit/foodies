@@ -79,7 +79,11 @@ export default function AddRecipeForm({
       }}
     >
       <Form className={css.form} noValidate>
-        <RecipeDraftSync />
+        <RecipeDraftSync
+          categoryOptions={categoryOptions}
+          areaOptions={areaOptions}
+          ingredientOptions={ingredientOptions}
+        />
         <PhotoField resetSignal={resetSignal} />
 
         <div className={css.formBody}>
