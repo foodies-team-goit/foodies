@@ -35,11 +35,6 @@
 .sliderArea {
   position: relative;
   touch-action: pan-y;
-}
-
-.sliderArea {
-  position: relative;
-  touch-action: pan-y;
   cursor: grab;
 }
 
