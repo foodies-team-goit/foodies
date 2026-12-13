@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useFormikContext } from 'formik';
+import clsx from 'clsx';
 import CustomSelect, { type SelectOption } from '../../../../custom-select/custom-select';
 import { Icon } from '../../../../icon/icon';
 import { MEASURE_MAX } from '../../../add-recipe-form.constants';
@@ -18,6 +19,7 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
     useFormikContext<AddRecipeFormValues>();
   const [draft, setDraft] = useState<SelectOption | null>(null);
   const [measure, setMeasure] = useState('');
+  const selectId = useId();
 
   useEffect(() => {
     setDraft(null);
@@ -47,32 +49,40 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
     submitCount > 0 && typeof meta.error === 'string' ? meta.error : undefined;
 
   return (
-    <div className={css.editor}>
-      <CustomSelect
-        className={fieldStyles.select}
-        options={options}
-        value={draft}
-        onChange={setDraft}
-        placeholder="Add the ingredient"
-      />
+    <>
+      <div className={clsx(css.selectField, css.selectItem)}>
+        <label className={fieldStyles.label} htmlFor={selectId}>
+          Ingredients
+        </label>
+        <CustomSelect
+          inputId={selectId}
+          className={fieldStyles.select}
+          options={options}
+          value={draft}
+          onChange={setDraft}
+          placeholder="Add the ingredient"
+        />
+      </div>
       <input
-        className={fieldStyles.plainInput}
+        className={clsx(fieldStyles.plainInput, css.measureItem)}
         type="text"
         placeholder="Enter quantity"
         value={measure}
         onChange={(event) => setMeasure(event.target.value)}
         maxLength={MEASURE_MAX}
       />
-      <button
-        type="button"
-        className={buttonStyles.outline}
-        onClick={handleAdd}
-        disabled={!canAdd}
-      >
-        Add ingredient
-        <Icon name="icon-input-plus" width={20} height={20} />
-      </button>
-      {error ? <p className={css.error}>{error}</p> : null}
-    </div>
+      <div className={css.addItem}>
+        <button
+          type="button"
+          className={buttonStyles.outline}
+          onClick={handleAdd}
+          disabled={!canAdd}
+        >
+          Add ingredient
+          <Icon name="icon-input-plus" width={20} height={20} />
+        </button>
+        {error ? <p className={css.error}>{error}</p> : null}
+      </div>
+    </>
   );
 }

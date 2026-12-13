@@ -34,33 +34,45 @@
   flex-shrink: 0;
 }
 
-.outline {
-  composes: base;
-  height: 48px;
-  padding: 0 20px;
-  margin-top: 12px;
-  border: 1px solid var(--color-gray);
-  background: transparent;
-  color: var(--color-main);
-  align-self: flex-start;
+.iconButton svg {
+  width: 100%;
+  height: 100%;
 }
 
-.primary {
-  composes: base;
-  height: 48px;
-  padding: 0 32px;
-  border: none;
-  background: var(--color-dark);
-  color: var(--color-white);
+@media screen and (min-width: 768px) {
+  .iconButton {
+    width: 56px;
+    height: 56px;
+  }
 }
 
-.primary:not(:disabled):hover,
-.outline:not(:disabled):hover,
-.iconButton:not(:disabled):hover {
-  opacity: var(--hover-opacity);
-}
+  .outline {
+    composes: base;
+    height: 48px;
+    padding: 0 20px;
+    margin-top: 12px;
+    border: 1px solid var(--color-gray);
+    background: transparent;
+    color: var(--color-main);
+    align-self: flex-start;
+  }
 
-.base:focus-visible {
-  outline: 2px solid var(--color-main);
-  outline-offset: 2px;
-}
+  .primary {
+    composes: base;
+    padding: 16px 39px;
+    border: none;
+    background: var(--color-dark);
+    color: var(--color-white);
+  }
+
+  .primary:not(:disabled):hover,
+  .outline:not(:disabled):hover,
+  .iconButton:not(:disabled):hover {
+    opacity: var(--hover-opacity);
+  }
+
+  .base:focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: 2px;
+  }
+

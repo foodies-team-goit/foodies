@@ -14,7 +14,7 @@ export function FormActions() {
         onClick={() => resetForm()}
         aria-label="Reset form"
       >
-        <Icon name="icon-delete-default" width={20} height={20} />
+        <Icon name="icon-delete-default"/>
       </button>
 
       <button type="submit" className={buttonStyles.primary} disabled={isSubmitting}>

@@ -7,7 +7,11 @@ import fieldStyles from '../../shared/field.module.css';
 import buttonStyles from '../../shared/button.module.css';
 import css from './time-counter.module.css';
 
-export function TimeCounter() {
+interface TimeCounterProps {
+  className?: string;
+}
+
+export function TimeCounter({ className }: TimeCounterProps) {
   const { values, setFieldValue, setFieldTouched, getFieldMeta, submitCount } =
     useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta('time');
@@ -26,7 +30,7 @@ export function TimeCounter() {
   };
 
   return (
-    <div className={fieldStyles.field}>
+    <div className={clsx(fieldStyles.field, className)}>
       <label className={fieldStyles.label}>Cooking time</label>
       <div className={css.row}>
         <button
@@ -36,7 +40,7 @@ export function TimeCounter() {
           disabled={values.time <= TIME_MIN}
           aria-label="Decrease cooking time"
         >
-          <Icon name="icon-input-minus" width={16} height={16} />
+          <Icon name="icon-input-minus"/>
         </button>
 
         <span className={clsx(css.value, isActive && css.valueActive)}>

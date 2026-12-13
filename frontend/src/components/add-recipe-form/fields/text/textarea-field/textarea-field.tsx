@@ -9,6 +9,7 @@ interface TextareaFieldProps {
   placeholder?: string;
   rows: number;
   maxLength: number;
+  hideLabel?: boolean;
 }
 
 export function TextareaField({
@@ -17,6 +18,7 @@ export function TextareaField({
   placeholder,
   rows,
   maxLength,
+  hideLabel = false,
 }: TextareaFieldProps) {
   const { values, getFieldProps, getFieldMeta, submitCount } = useFormikContext<AddRecipeFormValues>();
   const meta = getFieldMeta(name);
@@ -27,7 +29,10 @@ export function TextareaField({
 
   return (
     <div className={css.plainField}>
-      <label className="visually-hidden" htmlFor={fieldId}>
+      <label
+        className={hideLabel ? 'visually-hidden' : css.label}
+        htmlFor={fieldId}
+      >
         {label}
       </label>
       <div className={css.plainRow}>

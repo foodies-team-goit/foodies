@@ -77,6 +77,7 @@ export default function AddRecipeForm({
               <TextareaField
                 name="description"
                 label="Short description"
+                hideLabel
                 rows={1}
                 maxLength={DESCRIPTION_MAX}
                 placeholder="Enter a description of the dish"
@@ -85,15 +86,17 @@ export default function AddRecipeForm({
 
             <div className={css.attributes}>
               <SelectField
+                className={css.category}
                 name="categoryId"
                 label="Category"
                 options={categoryOptions}
                 placeholder="Select a category"
               />
 
-              <TimeCounter />
+              <TimeCounter className={css.time} />
 
               <SelectField
+                className={css.area}
                 name="areaId"
                 label="Area"
                 options={areaOptions}
@@ -111,7 +114,7 @@ export default function AddRecipeForm({
           <TextareaField
             name="instructions"
             label="Recipe preparation"
-            placeholder="Describe the cooking process"
+            placeholder="Enter a recipe"
             rows={1}
             maxLength={INSTRUCTIONS_MAX}
           />

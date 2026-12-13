@@ -15,6 +15,7 @@ interface CustomSelectProps {
   isClearable?: boolean;
   isSearchable?: boolean;
   className?: string;
+  inputId?: string;
 }
 
 const CustomSelect = ({
@@ -25,6 +26,7 @@ const CustomSelect = ({
   isClearable = true,
   isSearchable = true,
   className,
+  inputId,
 }: CustomSelectProps) => {
   const handleChange = (selected: SingleValue<SelectOption>) => {
     onChange(selected);
@@ -34,6 +36,7 @@ const CustomSelect = ({
     <Select<SelectOption>
       className={clsx(css.selectWrapper, className)}
       classNamePrefix="foodies-select"
+      inputId={inputId}
       placeholder={placeholder}
       options={options}
       value={value}
