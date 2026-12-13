@@ -75,7 +75,10 @@ export function loadRecipeDraft(): AddRecipeFormValues | null {
     }
 
     const values = normalizeRecipeDraft(draft.values);
-    if (!values) return null;
+    if (!values || isEmptyRecipeDraft(values)) {
+      removeStoredDraft();
+      return null;
+    }
 
     return values;
   } catch {
