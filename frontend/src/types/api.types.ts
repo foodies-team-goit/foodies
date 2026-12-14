@@ -114,6 +114,6 @@ export interface RecipeIngredientItem {
   measure: string;
 }
 
-export interface RecipeDetail extends RecipeItem {
+export interface RecipeDetails extends RecipeItem {
   ingredients: RecipeIngredientItem[];
 }

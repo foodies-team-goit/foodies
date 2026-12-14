@@ -42,11 +42,8 @@ const Header = ({ variant = 'light', isAuthenticated, user }: HeaderProps) => {
         </div>
 
         <div className={css.rightGroup}>
-          {isAuthenticated && user ? (
-            <UserBar user={user} />
-          ) : (
-            <AuthBar />
-          )}
+          {/* With a stored token the user may still be loading: show neither bar until then. */}
+          {isAuthenticated && user ? <UserBar user={user} /> : !isAuthenticated && <AuthBar />}
 
           {isAuthenticated && (
             <button
