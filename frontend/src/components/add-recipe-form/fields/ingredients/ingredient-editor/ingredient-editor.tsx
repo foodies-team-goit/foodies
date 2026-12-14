@@ -79,7 +79,7 @@ export function IngredientEditor({ options, resetSignal }: IngredientEditorProps
           disabled={!canAdd}
         >
           Add ingredient
-          <Icon name="icon-input-plus" width={20} height={20} />
+          <Icon className={css.addIcon} name="icon-plus" />
         </button>
         {error ? <p className={css.error}>{error}</p> : null}
       </div>

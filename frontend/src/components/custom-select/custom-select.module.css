@@ -4,6 +4,8 @@
 
 .selectWrapper :global(.foodies-select__control) {
   min-height: 48px;
+  /* With react-select's 8px inner padding and the 1px border, gives the mockup's 14px / 18px content inset. */
+  padding: 0 5px;
   border: 1px solid rgba(5, 5, 5, 0.12);
   border-radius: 30px;
   background-color: var(--color-white);
@@ -13,6 +15,7 @@
 
   @media screen and (min-width: 768px) {
     min-height: 56px;
+    padding: 0 9px;
   }
 }
 

@@ -90,7 +90,6 @@
   visibility: hidden;
 }
 
-.mediaFrame:focus-visible,
 .changeButton:focus-visible {
   outline: 2px solid var(--color-main);
   outline-offset: 2px;

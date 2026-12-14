@@ -40,7 +40,7 @@ export function TimeCounter({ className }: TimeCounterProps) {
           disabled={values.time <= TIME_MIN}
           aria-label="Decrease cooking time"
         >
-          <Icon name="icon-input-minus"/>
+          <Icon className={css.icon} name="icon-input-minus" />
         </button>
 
         <span className={clsx(css.value, isActive && css.valueActive)}>
@@ -53,7 +53,7 @@ export function TimeCounter({ className }: TimeCounterProps) {
           onClick={incrementTime}
           aria-label="Increase cooking time"
         >
-          <Icon name="icon-input-plus" width={16} height={16} />
+          <Icon className={css.icon} name="icon-input-plus" />
         </button>
       </div>
       {submitCount > 0 && meta.error ? (
