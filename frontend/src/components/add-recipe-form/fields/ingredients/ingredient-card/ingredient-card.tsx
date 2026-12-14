@@ -1,5 +1,5 @@
-import { Icon } from '../../../../icon/icon';
-import type { IngredientItem } from '../../../../../types/api.types';
+import { Icon } from '@/components/icon/icon';
+import type { IngredientItem } from '@/types/api.types';
 import css from './ingredient-card.module.css';
 
 interface IngredientCardProps {

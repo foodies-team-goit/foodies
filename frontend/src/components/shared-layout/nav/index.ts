@@ -1,1 +1,1 @@
-export { default } from './nav.tsx';
+export { default } from './nav';

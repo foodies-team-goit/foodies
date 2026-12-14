@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { followApi } from '../services/follow.api';
-import { profileRecipesApi } from '../services/profile-recipes.api';
-import type { RecipeItem } from '../types/api.types';
-import type { FollowListItem } from '../types/user.types';
-import type { ProfileTab } from '../utils/profile-tabs';
+import { followApi } from '@/services/follow.api';
+import { profileRecipesApi } from '@/services/profile-recipes.api';
+import type { RecipeItem } from '@/types/api.types';
+import type { FollowListItem } from '@/types/user.types';
+import type { ProfileTab } from '@/utils/profile-tabs';
 
 interface ListData {
   recipes: RecipeItem[];

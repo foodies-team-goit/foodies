@@ -1,1 +1,1 @@
-export { default } from './path-info.tsx';
+export { default } from './path-info';

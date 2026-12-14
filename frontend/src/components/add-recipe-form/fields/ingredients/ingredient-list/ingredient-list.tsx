@@ -1,7 +1,7 @@
 import { useFormikContext } from 'formik';
-import type { IngredientItem } from '../../../../../types/api.types';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
-import { IngredientCard } from '../ingredient-card';
+import type { IngredientItem } from '@/types/api.types';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
+import { IngredientCard } from '@/components/add-recipe-form/fields/ingredients/ingredient-card';
 import css from './ingredient-list.module.css';
 
 interface IngredientListProps {

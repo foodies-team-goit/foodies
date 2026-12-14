@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useFormikContext } from 'formik';
-import CustomSelect, { type SelectOption } from '../../../../custom-select/custom-select';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import CustomSelect, { type SelectOption } from '@/components/custom-select/custom-select';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import css from '../../shared/field.module.css';
 
 interface SelectFieldProps {

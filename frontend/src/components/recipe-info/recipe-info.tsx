@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { catalogApi } from '../../services/catalog.api';
-import { RecipeDetails } from '../../types/api.types';
-import { useAppSelector } from '../../hooks/redux-hooks';
-import { selectIsLoggedIn } from '../../redux/auth/auth-selectors';
-import { Loader } from '../loader/loader';
-import PathInfo from '../path-info';
-import RecipeMainInfo from '../recipe-main-info';
-import RecipeIngredients from '../recipe-ingredients';
-import RecipePreparation from '../recipe-preparation';
+import { catalogApi } from '@/services/catalog.api';
+import { RecipeDetails } from '@/types/api.types';
+import { useAppSelector } from '@/hooks/redux-hooks';
+import { selectIsLoggedIn } from '@/redux/auth/auth-selectors';
+import { Loader } from '@/components/loader/loader';
+import PathInfo from '@/components/path-info';
+import RecipeMainInfo from '@/components/recipe-main-info';
+import RecipeIngredients from '@/components/recipe-ingredients';
+import RecipePreparation from '@/components/recipe-preparation';
 import css from './recipe-info.module.css';
 
 interface RecipeInfoProps {

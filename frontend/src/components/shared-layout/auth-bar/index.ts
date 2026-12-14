@@ -1,1 +1,1 @@
-export { default } from './auth-bar.tsx';
+export { default } from './auth-bar';

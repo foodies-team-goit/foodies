@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { AuthUser } from '../../types/api.types';
-import { tokenStorage } from '../../utils/token-storage';
-import { fetchCurrentUser, loginUser, logoutUser, registerUser } from './auth-operations';
-import { updateAvatar } from '../profile/profile-operations';
+import { AuthUser } from '@/types/api.types';
+import { tokenStorage } from '@/utils/token-storage';
+import { fetchCurrentUser, loginUser, logoutUser, registerUser } from '@/redux/auth/auth-operations';
+import { updateAvatar } from '@/redux/profile/profile-operations';
 
 export interface AuthState {
   user: AuthUser | null;

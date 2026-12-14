@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { ApiErrorResponse } from '../types/api.types';
+import { ApiErrorResponse } from '@/types/api.types';
 
 export function extractApiErrorMessage(error: unknown, fallback = 'Something went wrong'): string {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {

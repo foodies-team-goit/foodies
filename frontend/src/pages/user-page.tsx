@@ -1,35 +1,35 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ListItems } from '../components/list-items';
-import { ListPagination } from '../components/list-pagination';
-import { Loader } from '../components/loader/loader';
-import { TabsList } from '../components/tabs-list';
-import { MainTitle, PathInfo, SubTitle } from '../components/ui';
-import { UserInfo } from '../components/user-info';
-import { useAppDispatch, useAppSelector } from '../hooks/redux-hooks';
-import { useProfileList } from '../hooks/use-profile-list';
-import { fetchCurrentUser } from '../redux/auth/auth-operations';
-import { selectAuthRefreshFailed, selectAuthUser } from '../redux/auth/auth-selectors';
+import { ListItems } from '@/components/list-items';
+import { ListPagination } from '@/components/list-pagination';
+import { Loader } from '@/components/loader/loader';
+import { TabsList } from '@/components/tabs-list';
+import { MainTitle, PathInfo, SubTitle } from '@/components/ui';
+import { UserInfo } from '@/components/user-info';
+import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks';
+import { useProfileList } from '@/hooks/use-profile-list';
+import { fetchCurrentUser } from '@/redux/auth/auth-operations';
+import { selectAuthRefreshFailed, selectAuthUser } from '@/redux/auth/auth-selectors';
 import {
   fetchProfile,
   followUser,
   type ProfileError,
   unfollowUser,
   updateAvatar,
-} from '../redux/profile/profile-operations';
+} from '@/redux/profile/profile-operations';
 import {
   selectAvatarUploading,
   selectFollowPendingIds,
   selectProfile,
   selectProfileLoading,
-} from '../redux/profile/profile-selectors';
-import { adjustCounter, resetProfile } from '../redux/profile/profile-slice';
-import { openAuthModal } from '../redux/ui/ui-slice';
-import { profileRecipesApi } from '../services/profile-recipes.api';
-import type { FollowListItem } from '../types/user.types';
-import { extractApiErrorMessage } from '../utils/error-message';
-import { getProfileTabs, resolveTab } from '../utils/profile-tabs';
+} from '@/redux/profile/profile-selectors';
+import { adjustCounter, resetProfile } from '@/redux/profile/profile-slice';
+import { openAuthModal } from '@/redux/ui/ui-slice';
+import { profileRecipesApi } from '@/services/profile-recipes.api';
+import type { FollowListItem } from '@/types/user.types';
+import { extractApiErrorMessage } from '@/utils/error-message';
+import { getProfileTabs, resolveTab } from '@/utils/profile-tabs';
 import css from './user-page.module.css';
 
 const OBJECT_ID = /^[a-f0-9]{24}$/i;

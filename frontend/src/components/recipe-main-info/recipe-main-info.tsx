@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { RecipeDetails } from '../../types/api.types';
+import { RecipeDetails } from '@/types/api.types';
 import css from './recipe-main-info.module.css';
 
 interface RecipeMainInfoProps {

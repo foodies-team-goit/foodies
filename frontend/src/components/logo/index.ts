@@ -1,1 +1,1 @@
-export { default } from './logo.tsx';
+export { default } from './logo';

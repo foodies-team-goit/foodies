@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { ProfileCounter, UserProfile } from '../../types/user.types';
+import type { ProfileCounter, UserProfile } from '@/types/user.types';
 import { fetchProfile, followUser, unfollowUser, updateAvatar } from './profile-operations';
 
 export interface ProfileState {

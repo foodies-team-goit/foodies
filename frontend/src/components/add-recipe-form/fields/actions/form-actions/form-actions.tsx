@@ -1,6 +1,6 @@
 import { useFormikContext } from 'formik';
-import { Icon } from '../../../../icon/icon';
-import { AddRecipeFormValues, addRecipeInitialValues } from '../../../add-recipe-form.schema';
+import { Icon } from '@/components/icon/icon';
+import { AddRecipeFormValues, addRecipeInitialValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import buttonStyles from '../../shared/button.module.css';
 
 export function FormActions() {

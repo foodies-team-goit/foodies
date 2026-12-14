@@ -1,7 +1,7 @@
 import clsx from 'clsx';
-import { useAppDispatch, useAppSelector } from '../../../hooks/redux-hooks';
-import { selectActiveAuthModal } from '../../../redux/ui/ui-selectors';
-import { openAuthModal } from '../../../redux/ui/ui-slice';
+import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks';
+import { selectActiveAuthModal } from '@/redux/ui/ui-selectors';
+import { openAuthModal } from '@/redux/ui/ui-slice';
 import css from './auth-bar.module.css';
 
 const AuthBar = () => {

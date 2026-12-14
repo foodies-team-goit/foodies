@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import css from '../../shared/field.module.css';
 
 type TextFieldVariant = 'plain' | 'boxed';

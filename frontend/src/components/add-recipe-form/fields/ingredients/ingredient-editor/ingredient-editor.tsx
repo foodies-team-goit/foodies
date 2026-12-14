@@ -1,10 +1,10 @@
 import { useEffect, useId, useState } from 'react';
 import { useFormikContext } from 'formik';
 import clsx from 'clsx';
-import CustomSelect, { type SelectOption } from '../../../../custom-select/custom-select';
-import { Icon } from '../../../../icon/icon';
-import { MEASURE_MAX } from '../../../add-recipe-form.constants';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import CustomSelect, { type SelectOption } from '@/components/custom-select/custom-select';
+import { Icon } from '@/components/icon/icon';
+import { MEASURE_MAX } from '@/components/add-recipe-form/add-recipe-form.constants';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import fieldStyles from '../../shared/field.module.css';
 import buttonStyles from '../../shared/button.module.css';
 import css from './ingredient-editor.module.css';

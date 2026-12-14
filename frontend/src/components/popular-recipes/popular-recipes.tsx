@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { catalogApi } from '../../services/catalog.api';
-import { RecipeItem } from '../../types/api.types';
-import { useAppSelector } from '../../hooks/redux-hooks';
-import { selectIsLoggedIn } from '../../redux/auth/auth-selectors';
-import RecipeCard from '../recipe-card';
+import { catalogApi } from '@/services/catalog.api';
+import { RecipeItem } from '@/types/api.types';
+import { useAppSelector } from '@/hooks/redux-hooks';
+import { selectIsLoggedIn } from '@/redux/auth/auth-selectors';
+import RecipeCard from '@/components/recipe-card';
 import css from './popular-recipes.module.css';
 
 const PopularRecipes = () => {

@@ -1,7 +1,7 @@
 import { useEffect, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useBodyScrollLock } from '../../hooks/use-body-scroll-lock';
-import { Icon } from '../icon/icon';
+import { useBodyScrollLock } from '@/hooks/use-body-scroll-lock';
+import { Icon } from '@/components/icon/icon';
 import styles from './modal.module.css';
 
 interface ModalProps {

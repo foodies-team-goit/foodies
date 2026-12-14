@@ -1,8 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { catalogApi } from '../../services/catalog.api';
-import { AreaItem, CategoryItem, IngredientItem, TestimonialItem } from '../../types/api.types';
-import { extractApiErrorMessage } from '../../utils/error-message';
-import { RootState } from '../store.ts';
+import { catalogApi } from '@/services/catalog.api';
+import { AreaItem, CategoryItem, IngredientItem, TestimonialItem } from '@/types/api.types';
+import { extractApiErrorMessage } from '@/utils/error-message';
+import { RootState } from '@/redux/store';
 
 export const fetchCategories = createAsyncThunk<
   CategoryItem[],

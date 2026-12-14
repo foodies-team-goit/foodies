@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import type { FollowListItem } from '../../types/user.types';
-import { DEFAULT_AVATAR } from '../../utils/default-avatar';
-import { Icon } from '../icon/icon';
+import type { FollowListItem } from '@/types/user.types';
+import { DEFAULT_AVATAR } from '@/utils/default-avatar';
+import { Icon } from '@/components/icon/icon';
 import css from './user-card.module.css';
 
 interface UserCardProps {

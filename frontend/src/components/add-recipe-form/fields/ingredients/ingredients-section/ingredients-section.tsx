@@ -1,7 +1,7 @@
-import type { SelectOption } from '../../../../custom-select/custom-select';
-import type { IngredientItem } from '../../../../../types/api.types';
-import { IngredientEditor } from '../ingredient-editor';
-import { IngredientList } from '../ingredient-list';
+import type { SelectOption } from '@/components/custom-select/custom-select';
+import type { IngredientItem } from '@/types/api.types';
+import { IngredientEditor } from '@/components/add-recipe-form/fields/ingredients/ingredient-editor';
+import { IngredientList } from '@/components/add-recipe-form/fields/ingredients/ingredient-list';
 
 interface IngredientsSectionProps {
   options: SelectOption[];

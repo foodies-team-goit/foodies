@@ -1,9 +1,9 @@
 import { useRef, useState, PointerEvent } from 'react';
 import clsx from 'clsx';
-import { useAppSelector } from '../../hooks/redux-hooks';
-import { selectTestimonials } from '../../redux/catalog/catalog-selectors';
-import { SectionTitle, SubTitle } from '../ui';
-import { Icon } from '../icon/icon.tsx';
+import { useAppSelector } from '@/hooks/redux-hooks';
+import { selectTestimonials } from '@/redux/catalog/catalog-selectors';
+import { SectionTitle, SubTitle } from '@/components/ui';
+import { Icon } from '@/components/icon/icon';
 import css from './testimonials.module.css';
 
 const SWIPE_THRESHOLD = 50;

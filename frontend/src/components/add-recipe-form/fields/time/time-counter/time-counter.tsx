@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import { useFormikContext } from 'formik';
-import { Icon } from '../../../../icon/icon';
-import { TIME_MAX, TIME_MIN, TIME_STEP } from '../../../add-recipe-form.constants';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import { Icon } from '@/components/icon/icon';
+import { TIME_MAX, TIME_MIN, TIME_STEP } from '@/components/add-recipe-form/add-recipe-form.constants';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import fieldStyles from '../../shared/field.module.css';
 import buttonStyles from '../../shared/button.module.css';
 import css from './time-counter.module.css';

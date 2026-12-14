@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useAppSelector } from '../../hooks/redux-hooks';
-import { selectAuthUser, selectIsLoggedIn } from '../../redux/auth/auth-selectors';
-import { Loader } from '../loader/loader';
-import Header from './header';
-import Footer from './footer';
+import { useAppSelector } from '@/hooks/redux-hooks';
+import { selectAuthUser, selectIsLoggedIn } from '@/redux/auth/auth-selectors';
+import { Loader } from '@/components/loader/loader';
+import Header from '@/components/shared-layout/header/header';
+import Footer from '@/components/shared-layout/footer/footer';
 
 import css from './shared-layout.module.css';
 

@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import { Link } from 'react-router-dom';
 
-import Logo from '../../logo';
+import Logo from '@/components/logo';
 import css from './footer.module.css';
-import { Icon } from '../../icon/icon.tsx';
+import { Icon } from '@/components/icon/icon';
 
 const Footer = () => {
   return (

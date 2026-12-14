@@ -11,7 +11,7 @@ import {
   TIME_MAX,
   TIME_MIN,
   TITLE_MAX,
-} from './add-recipe-form.constants';
+} from '@/components/add-recipe-form/add-recipe-form.constants';
 
 export interface RecipeIngredientValue {
   ingredientId: string;

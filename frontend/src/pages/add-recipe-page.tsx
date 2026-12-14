@@ -1,20 +1,20 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../hooks/redux-hooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks';
 import {
   fetchAreas,
   fetchCategories,
   fetchIngredients,
-} from '../redux/catalog/catalog-operations';
+} from '@/redux/catalog/catalog-operations';
 import {
   selectAreaOptions,
   selectCatalogLoading,
   selectCategoryOptions,
   selectIngredientOptions,
   selectIngredients,
-} from '../redux/catalog/catalog-selectors';
-import { MainTitle, PageHeader, PathInfo, SubTitle } from '../components/ui';
-import { Loader } from '../components/loader/loader';
-import AddRecipeForm from '../components/add-recipe-form/add-recipe-form.tsx';
+} from '@/redux/catalog/catalog-selectors';
+import { MainTitle, PageHeader, PathInfo, SubTitle } from '@/components/ui';
+import { Loader } from '@/components/loader/loader';
+import AddRecipeForm from '@/components/add-recipe-form/add-recipe-form';
 
 export default function AddRecipePage() {
   const dispatch = useAppDispatch();

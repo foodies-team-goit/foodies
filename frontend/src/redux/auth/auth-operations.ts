@@ -1,12 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
-import { authApi } from '../../services/auth.api';
-import { usersApi } from '../../services/users.api';
-import { AuthResponse, AuthUser, LoginPayload, RegisterPayload } from '../../types/api.types';
-import { extractApiErrorMessage } from '../../utils/error-message';
-import { tokenStorage } from '../../utils/token-storage';
-import type { ProfileError } from '../profile/profile-operations';
-import type { RootState } from '../store';
+import { authApi } from '@/services/auth.api';
+import { usersApi } from '@/services/users.api';
+import { AuthResponse, AuthUser, LoginPayload, RegisterPayload } from '@/types/api.types';
+import { extractApiErrorMessage } from '@/utils/error-message';
+import { tokenStorage } from '@/utils/token-storage';
+import type { ProfileError } from '@/redux/profile/profile-operations';
+import type { RootState } from '@/redux/store';
 
 export const registerUser = createAsyncThunk<
   AuthResponse,

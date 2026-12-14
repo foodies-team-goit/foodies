@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import styles from '../auth-form/auth-form.module.css';
-import { Modal } from '../modal/modal';
-import { SignInForm } from './sign-in-form';
+import { Modal } from '@/components/modal/modal';
+import { SignInForm } from '@/components/sign-in-modal/sign-in-form';
 
 interface SignInModalProps {
   onClose: () => void;

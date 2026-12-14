@@ -1,1 +1,1 @@
-export { default } from './recipes.tsx';
+export { default } from './recipes';

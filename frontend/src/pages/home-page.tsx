@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
-import Hero from '../components/hero';
-import Categories from '../components/сategories';
+import Hero from '@/components/hero';
+import Categories from '@/components/сategories';
 import { useSearchParams } from 'react-router-dom';
-import Recipes from '../components/recipes';
-import { useAppDispatch } from '../hooks/redux-hooks.ts';
+import Recipes from '@/components/recipes';
+import { useAppDispatch } from '@/hooks/redux-hooks';
 import {
   fetchAreas,
   fetchCategories,
   fetchIngredients,
   fetchTestimonials,
-} from '../redux/catalog/catalog-operations.ts';
-import Testimonials from '../components/testimonials';
+} from '@/redux/catalog/catalog-operations';
+import Testimonials from '@/components/testimonials';
 
 export default function HomePage() {
   const dispatch = useAppDispatch();

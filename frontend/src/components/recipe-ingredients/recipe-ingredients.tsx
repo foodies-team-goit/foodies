@@ -1,4 +1,4 @@
-import { RecipeIngredientItem } from '../../types/api.types';
+import { RecipeIngredientItem } from '@/types/api.types';
 import css from './recipe-ingredients.module.css';
 
 interface RecipeIngredientsProps {

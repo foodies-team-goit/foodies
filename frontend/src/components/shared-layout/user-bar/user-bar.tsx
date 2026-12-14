@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
-import { useAppDispatch } from '../../../hooks/redux-hooks';
-import { openAuthModal } from '../../../redux/ui/ui-slice';
+import { useAppDispatch } from '@/hooks/redux-hooks';
+import { openAuthModal } from '@/redux/ui/ui-slice';
 import css from './user-bar.module.css';
-import { Icon } from '../../icon/icon.tsx';
-import type { UserData } from '../header/header.tsx';
+import { Icon } from '@/components/icon/icon';
+import type { UserData } from '@/components/shared-layout/header/header';
 
 interface UserBarProps {
   user: UserData;

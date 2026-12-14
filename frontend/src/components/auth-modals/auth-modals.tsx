@@ -1,9 +1,9 @@
-import { useAppDispatch, useAppSelector } from '../../hooks/redux-hooks';
-import { selectActiveAuthModal } from '../../redux/ui/ui-selectors';
-import { closeAuthModal, openAuthModal } from '../../redux/ui/ui-slice';
-import { LogOutModal } from '../log-out-modal/log-out-modal';
-import { SignInModal } from '../sign-in-modal/sign-in-modal';
-import { SignUpModal } from '../sign-up-modal/sign-up-modal';
+import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks';
+import { selectActiveAuthModal } from '@/redux/ui/ui-selectors';
+import { closeAuthModal, openAuthModal } from '@/redux/ui/ui-slice';
+import { LogOutModal } from '@/components/log-out-modal/log-out-modal';
+import { SignInModal } from '@/components/sign-in-modal/sign-in-modal';
+import { SignUpModal } from '@/components/sign-up-modal/sign-up-modal';
 
 export function AuthModals() {
   const dispatch = useAppDispatch();

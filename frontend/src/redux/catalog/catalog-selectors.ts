@@ -1,4 +1,4 @@
-import { RootState } from '../store';
+import { RootState } from '@/redux/store';
 import { createSelector } from '@reduxjs/toolkit';
 
 export const selectCategories = (state: RootState) => state.catalog.categories;

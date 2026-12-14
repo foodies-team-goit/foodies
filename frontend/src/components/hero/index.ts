@@ -1,1 +1,1 @@
-export { default } from './hero.tsx';
+export { default } from './hero';

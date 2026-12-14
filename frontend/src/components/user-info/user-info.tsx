@@ -1,8 +1,8 @@
 import { useRef, type ChangeEvent } from 'react';
 import toast from 'react-hot-toast';
-import type { UserProfile } from '../../types/user.types';
-import { DEFAULT_AVATAR } from '../../utils/default-avatar';
-import { Icon } from '../icon/icon';
+import type { UserProfile } from '@/types/user.types';
+import { DEFAULT_AVATAR } from '@/utils/default-avatar';
+import { Icon } from '@/components/icon/icon';
 import css from './user-info.module.css';
 
 const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];

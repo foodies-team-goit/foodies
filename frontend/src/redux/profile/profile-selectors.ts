@@ -1,4 +1,4 @@
-import type { RootState } from '../store';
+import type { RootState } from '@/redux/store';
 
 export const selectProfile = (state: RootState) => state.profile.user;
 export const selectProfileLoading = (state: RootState) => state.profile.isLoading;

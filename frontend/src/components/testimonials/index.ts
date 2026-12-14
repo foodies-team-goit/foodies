@@ -1,1 +1,1 @@
-export { default } from './testimonials.tsx';
+export { default } from './testimonials';

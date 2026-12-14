@@ -1,7 +1,7 @@
-import type { RecipeItem } from '../../types/api.types';
-import type { FollowListItem } from '../../types/user.types';
-import { RecipePreview } from '../recipe-preview';
-import { UserCard } from '../user-card';
+import type { RecipeItem } from '@/types/api.types';
+import type { FollowListItem } from '@/types/user.types';
+import { RecipePreview } from '@/components/recipe-preview';
+import { UserCard } from '@/components/user-card';
 import type { CSSProperties } from 'react';
 import css from './list-items.module.css';
 

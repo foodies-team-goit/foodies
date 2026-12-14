@@ -2,21 +2,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import toast from 'react-hot-toast';
-import { catalogApi } from '../../services/catalog.api';
-import { RecipeItem } from '../../types/api.types';
-import { SectionTitle, SubTitle } from '../ui';
-import { Icon } from '../icon/icon';
-import RecipeCard from '../recipe-card';
-import Pagination from '../pagination';
-import CustomSelect from '../custom-select';
+import { catalogApi } from '@/services/catalog.api';
+import { RecipeItem } from '@/types/api.types';
+import { SectionTitle, SubTitle } from '@/components/ui';
+import { Icon } from '@/components/icon/icon';
+import RecipeCard from '@/components/recipe-card';
+import Pagination from '@/components/pagination';
+import CustomSelect from '@/components/custom-select';
 import css from './recipes.module.css';
-import { useAppSelector } from '../../hooks/redux-hooks.ts';
+import { useAppSelector } from '@/hooks/redux-hooks';
 import {
   selectAreaOptions,
   selectCategories,
   selectIngredientOptions,
-} from '../../redux/catalog/catalog-selectors.ts';
-import { selectIsLoggedIn } from '../../redux/auth/auth-selectors.ts';
+} from '@/redux/catalog/catalog-selectors';
+import { selectIsLoggedIn } from '@/redux/auth/auth-selectors';
 
 interface RecipesProps {
   categoryId: string;

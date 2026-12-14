@@ -1,8 +1,8 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { authReducer } from './auth/auth-slice';
-import { catalogReducer } from './catalog/catalog-slice';
-import { uiReducer } from './ui/ui-slice.ts';
-import { profileReducer } from './profile/profile-slice';
+import { authReducer } from '@/redux/auth/auth-slice';
+import { catalogReducer } from '@/redux/catalog/catalog-slice';
+import { uiReducer } from '@/redux/ui/ui-slice';
+import { profileReducer } from '@/redux/profile/profile-slice';
 
 const rootReducer = combineReducers({
   auth: authReducer,

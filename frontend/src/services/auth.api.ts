@@ -1,5 +1,5 @@
-import { AuthResponse, LoginPayload, RegisterPayload } from '../types/api.types';
-import { apiClient } from './api-client';
+import { AuthResponse, LoginPayload, RegisterPayload } from '@/types/api.types';
+import { apiClient } from '@/services/api-client';
 
 export const authApi = {
   async register(payload: RegisterPayload): Promise<AuthResponse> {

@@ -1,5 +1,5 @@
-import type { UserProfile } from '../types/user.types';
-import { apiClient } from './api-client';
+import type { UserProfile } from '@/types/user.types';
+import { apiClient } from '@/services/api-client';
 
 /** Shape returned by GET /users/current and GET /users/:id (counts are flat fields). */
 interface UserProfileResponse {

@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { loginUser, logoutUser, registerUser } from '../auth/auth-operations';
+import { loginUser, logoutUser, registerUser } from '@/redux/auth/auth-operations';
 
 export type AuthModalKind = 'signIn' | 'signUp' | 'logOut';
 

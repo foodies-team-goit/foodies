@@ -1,4 +1,4 @@
-import { RootState } from '../store';
+import { RootState } from '@/redux/store';
 
 export const selectAuthUser = (state: RootState) => state.auth.user;
 export const selectAuthToken = (state: RootState) => state.auth.token;

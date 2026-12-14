@@ -2,10 +2,10 @@ import { useFormik } from 'formik';
 import { useId, useState } from 'react';
 import toast from 'react-hot-toast';
 import * as yup from 'yup';
-import { useAppDispatch } from '../../hooks/redux-hooks';
-import { registerUser } from '../../redux/auth/auth-operations';
+import { useAppDispatch } from '@/hooks/redux-hooks';
+import { registerUser } from '@/redux/auth/auth-operations';
 import styles from '../auth-form/auth-form.module.css';
-import { Icon } from '../icon/icon';
+import { Icon } from '@/components/icon/icon';
 
 const signUpSchema = yup.object({
   name: yup

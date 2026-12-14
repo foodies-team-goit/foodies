@@ -1,5 +1,5 @@
-import type { FollowListItem, Paginated } from '../types/user.types';
-import { apiClient } from './api-client';
+import type { FollowListItem, Paginated } from '@/types/user.types';
+import { apiClient } from '@/services/api-client';
 
 export const followApi = {
   async getFollowers(

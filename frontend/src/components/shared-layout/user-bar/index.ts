@@ -1,1 +1,1 @@
-export { default } from './user-bar.tsx';
+export { default } from './user-bar';

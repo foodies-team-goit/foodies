@@ -1,5 +1,5 @@
-import { RecipeDetails } from '../types/api.types';
-import { apiClient } from './api-client';
+import { RecipeDetails } from '@/types/api.types';
+import { apiClient } from '@/services/api-client';
 
 export const recipeApi = {
   async createRecipe(formData: FormData): Promise<RecipeDetails> {

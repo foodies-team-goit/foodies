@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import clsx from 'clsx';
 import { useFormikContext } from 'formik';
-import { Icon } from '../../../../icon/icon';
-import type { AddRecipeFormValues } from '../../../add-recipe-form.schema';
+import { Icon } from '@/components/icon/icon';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import css from './photo-field.module.css';
 
 interface PhotoFieldProps {

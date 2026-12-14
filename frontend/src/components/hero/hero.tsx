@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import css from './hero.module.css';
 import { Link } from 'react-router-dom';
-import { MainTitle, SubTitle } from '../ui';
+import { MainTitle, SubTitle } from '@/components/ui';
 
 const Hero = () => {
   return (

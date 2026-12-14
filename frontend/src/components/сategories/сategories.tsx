@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
-import { SectionTitle, SubTitle } from '../ui';
-import CategoryCard from '../category-card';
+import { SectionTitle, SubTitle } from '@/components/ui';
+import CategoryCard from '@/components/category-card';
 import css from './сategories.module.css';
-import { useAppSelector } from '../../hooks/redux-hooks.ts';
-import { selectCategories } from '../../redux/catalog/catalog-selectors.ts';
+import { useAppSelector } from '@/hooks/redux-hooks';
+import { selectCategories } from '@/redux/catalog/catalog-selectors';
 
 interface CategoriesProps {
   onSelectCategory: (id: string) => void;

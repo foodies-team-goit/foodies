@@ -9,8 +9,8 @@ import {
   RecipeItem,
   RecipesResponse,
   TestimonialItem,
-} from '../types/api.types';
-import { apiClient } from './api-client';
+} from '@/types/api.types';
+import { apiClient } from '@/services/api-client';
 
 export const catalogApi = {
   async getCategories(): Promise<CategoryItem[]> {

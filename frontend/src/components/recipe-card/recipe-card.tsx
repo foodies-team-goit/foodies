@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { RecipeItem } from '../../types/api.types';
-import { Icon } from '../icon/icon';
+import { RecipeItem } from '@/types/api.types';
+import { Icon } from '@/components/icon/icon';
 import css from './recipe-card.module.css';
 
 interface RecipeCardProps {

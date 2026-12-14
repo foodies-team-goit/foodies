@@ -1,11 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { AreaItem, CategoryItem, IngredientItem, TestimonialItem } from '../../types/api.types';
+import { AreaItem, CategoryItem, IngredientItem, TestimonialItem } from '@/types/api.types';
 import {
   fetchAreas,
   fetchCategories,
   fetchIngredients,
   fetchTestimonials,
-} from './catalog-operations';
+} from '@/redux/catalog/catalog-operations';
 
 export interface CatalogState {
   categories: CategoryItem[];

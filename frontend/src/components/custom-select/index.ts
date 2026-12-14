@@ -1,1 +1,1 @@
-export { default } from './custom-select.tsx';
+export { default } from './custom-select';

@@ -2,7 +2,7 @@ import {
   addRecipeInitialValues,
   type AddRecipeFormValues,
   type RecipeIngredientValue,
-} from './add-recipe-form.schema';
+} from '@/components/add-recipe-form/add-recipe-form.schema';
 
 export const RECIPE_DRAFT_KEY = 'foodies:add-recipe-draft';
 export const DRAFT_SAVE_DELAY_MS = 400;

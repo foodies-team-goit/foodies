@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 
-import { useBodyScrollLock } from '../../../hooks/use-body-scroll-lock';
-import Logo from '../../logo';
-import Nav from '../nav';
-import UserBar from '../user-bar';
-import AuthBar from '../auth-bar';
+import { useBodyScrollLock } from '@/hooks/use-body-scroll-lock';
+import Logo from '@/components/logo';
+import Nav from '@/components/shared-layout/nav';
+import UserBar from '@/components/shared-layout/user-bar';
+import AuthBar from '@/components/shared-layout/auth-bar';
+import { Icon } from '@/components/icon/icon';
 import css from './header.module.css';
-import { Icon } from '../../icon/icon.tsx';
 
 export interface UserData {
   id: string;

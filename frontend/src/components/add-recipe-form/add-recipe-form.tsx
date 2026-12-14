@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Form, Formik } from 'formik';
 import toast from 'react-hot-toast';
-import { recipeApi } from '../../services/recipe.api';
-import { extractApiErrorMessage } from '../../utils/error-message';
-import type { IngredientItem } from '../../types/api.types';
-import type { SelectOption } from '../custom-select/custom-select';
+import { recipeApi } from '@/services/recipe.api';
+import { extractApiErrorMessage } from '@/utils/error-message';
+import type { IngredientItem } from '@/types/api.types';
+import type { SelectOption } from '@/components/custom-select/custom-select';
 import {
   PhotoField,
   TextField,
@@ -14,16 +14,16 @@ import {
   TimeCounter,
   IngredientsSection,
   FormActions,
-} from './fields';
+} from '@/components/add-recipe-form/fields';
 import {
   AddRecipeFormValues,
   addRecipeInitialValues,
   addRecipeSchema,
-} from './add-recipe-form.schema';
-import { DESCRIPTION_MAX, INSTRUCTIONS_MAX } from './add-recipe-form.constants';
-import { buildRecipeFormData } from './add-recipe-form.utils';
-import { clearRecipeDraft, loadRecipeDraft } from './recipe-draft';
-import { RecipeDraftSync } from './recipe-draft-sync';
+} from '@/components/add-recipe-form/add-recipe-form.schema';
+import { DESCRIPTION_MAX, INSTRUCTIONS_MAX } from '@/components/add-recipe-form/add-recipe-form.constants';
+import { buildRecipeFormData } from '@/components/add-recipe-form/add-recipe-form.utils';
+import { clearRecipeDraft, loadRecipeDraft } from '@/components/add-recipe-form/recipe-draft';
+import { RecipeDraftSync } from '@/components/add-recipe-form/recipe-draft-sync';
 import css from './add-recipe-form.module.css';
 
 interface AddRecipeFormProps {

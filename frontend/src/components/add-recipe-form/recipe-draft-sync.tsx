@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useFormikContext } from 'formik';
-import type { SelectOption } from '../custom-select/custom-select';
-import type { AddRecipeFormValues } from './add-recipe-form.schema';
+import type { SelectOption } from '@/components/custom-select/custom-select';
+import type { AddRecipeFormValues } from '@/components/add-recipe-form/add-recipe-form.schema';
 import {
   DRAFT_SAVE_DELAY_MS,
   clearRecipeDraft,
   isEmptyRecipeDraft,
   saveRecipeDraft,
-} from './recipe-draft';
+} from '@/components/add-recipe-form/recipe-draft';
 
 interface RecipeDraftSyncProps {
   categoryOptions: SelectOption[];

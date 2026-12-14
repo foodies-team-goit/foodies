@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import Pagination from '../pagination';
+import Pagination from '@/components/pagination';
 import css from './list-pagination.module.css';
 
 interface ListPaginationProps {

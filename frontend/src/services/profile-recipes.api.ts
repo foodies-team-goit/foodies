@@ -1,5 +1,5 @@
-import type { RecipesResponse } from '../types/api.types';
-import { apiClient } from './api-client';
+import type { RecipesResponse } from '@/types/api.types';
+import { apiClient } from '@/services/api-client';
 
 async function getPage(url: string, page: number, limit: number): Promise<RecipesResponse> {
   const { data } = await apiClient.get<RecipesResponse>(url, { params: { page, limit } });

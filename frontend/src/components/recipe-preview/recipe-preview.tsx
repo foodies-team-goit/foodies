@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { RecipeItem } from '../../types/api.types';
-import { Icon } from '../icon/icon';
+import type { RecipeItem } from '@/types/api.types';
+import { Icon } from '@/components/icon/icon';
 import css from './recipe-preview.module.css';
 
 interface RecipePreviewProps {
