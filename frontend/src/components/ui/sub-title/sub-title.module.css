@@ -8,6 +8,10 @@
 
 .default {
   color: var(--color-gray);
+
+  @media screen and (min-width: 768px) {
+    color: var(--color-dark);
+  }
 }
 
 .dark {

@@ -238,7 +238,7 @@ export default function UserPage() {
       <PathInfo title="profile" />
       <div className={css.heading}>
         <MainTitle>Profile</MainTitle>
-        <SubTitle className={css.subtitle}>{SUBTITLE}</SubTitle>
+        <SubTitle tone="dark" className={css.subtitle}>{SUBTITLE}</SubTitle>
       </div>
 
       <div className={css.layout}>

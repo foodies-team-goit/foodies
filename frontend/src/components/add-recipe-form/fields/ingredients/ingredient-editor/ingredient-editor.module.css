@@ -12,7 +12,17 @@
   gap: 8px;
 }
 
+.addIcon {
+  width: 20px;
+  height: 20px;
+}
+
 @media screen and (min-width: 768px) {
+  .addIcon {
+    width: 22px;
+    height: 22px;
+  }
+
   .selectItem {
     grid-area: select;
     margin-top: 60px;

@@ -51,7 +51,7 @@ const Testimonials = () => {
     <section className={clsx('container', css.section)}>
       <div className={css.wrapper}>
         <div className={css.sectionHeader}>
-          <SubTitle>{'What our customer say'}</SubTitle>
+          <SubTitle tone="dark">{'What our customer say'}</SubTitle>
           <SectionTitle>{"TESTIMONIALS"}</SectionTitle>
         </div>
         <div

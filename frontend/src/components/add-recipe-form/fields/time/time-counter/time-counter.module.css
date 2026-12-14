@@ -4,6 +4,16 @@
   gap: 12px;
 }
 
+.icon {
+  width: 16px;
+  height: 16px;
+
+  @media screen and (min-width: 768px) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 .value {
   min-width: 44px;
   font-size: var(--text-body-size);

@@ -73,23 +73,28 @@
   <symbol id="icon-heart" viewBox="0 0 18 18" fill="none">
     <path d="M15.63 3.457a4.125 4.125 0 0 0-5.835 0L9 4.252l-.795-.795a4.126 4.126 0 1 0-5.835 5.835l.795.795L9 15.922l5.835-5.835.795-.795a4.125 4.125 0 0 0 0-5.835Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="icon-input-minus" viewBox="0 0 56 56" fill="none">
-    <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" stroke="currentColor" stroke-opacity="0.25" fill="none"/>
-    <path d="M21 28H35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <symbol id="icon-input-minus" viewBox="0 0 24 24" fill="none">
+    <path d="M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   </symbol>
   <symbol id="icon-input-minus-mobile" viewBox="0 0 48 48" fill="none">
     <rect x="0.5" y="0.5" width="47" height="47" rx="23.5" stroke="currentColor" stroke-opacity="0.25" fill="none"/>
     <path d="M19.333 24H28.6663" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="icon-input-plus" viewBox="0 0 56 56" fill="none">
-    <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" stroke="currentColor" stroke-opacity="0.25" fill="none"/>
-    <path d="M28 21V35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M21 28H35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <symbol id="icon-input-plus" viewBox="0 0 24 24" fill="none">
+    <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   </symbol>
   <symbol id="icon-input-plus-mobile" viewBox="0 0 48 48" fill="none">
     <rect x="0.5" y="0.5" width="47" height="47" rx="23.5" stroke="currentColor" stroke-opacity="0.25" fill="none"/>
     <path d="M24 19.3333V28.6666" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M19.333 24H28.6663" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-trash" viewBox="12 12 18 18" fill="none">
+    <path d="M18.75 14.25H23.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.25 16.5H27.75M26.25 16.5L25.724 24.3895C25.6451 25.5732 25.6057 26.165 25.35 26.6138C25.1249 27.0088 24.7854 27.3265 24.3762 27.5248C23.9115 27.75 23.3183 27.75 22.132 27.75H19.868C18.6817 27.75 18.0885 27.75 17.6238 27.5248C17.2146 27.3265 16.8751 27.0088 16.65 26.6138C16.3943 26.165 16.3549 25.5732 16.276 24.3895L15.75 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-plus" viewBox="0 0 22 22" fill="none">
+    <path d="M11 4.5V17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4.5 11H17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="icon-menu" viewBox="0 0 28 28" fill="none">
     <path d="M3.5 7H24.5M3.5 14H24.5M3.5 21H24.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
