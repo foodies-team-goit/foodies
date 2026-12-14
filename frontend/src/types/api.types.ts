@@ -102,11 +102,6 @@ export interface FavoriteResponse {
   isFavorite: boolean;
 }
 
-export interface RecipeIngredientInput {
-  ingredientId: string;
-  measure: string;
-}
-
 export interface RecipeIngredientItem {
   ingredientId: string;
   name: string;
