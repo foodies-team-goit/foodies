@@ -1,0 +1,35 @@
+databases:
+  - name: foodies-db
+    plan: free
+    databaseName: foodies
+    user: foodies
+
+services:
+  - type: web
+    name: foodies-api
+    runtime: node
+    plan: free
+    # NODE_ENV=production makes npm ci skip devDependencies; tsc, prisma and tsx live there.
+    buildCommand: npm ci --include=dev && npm run db:generate --workspace=backend && npm run build:backend
+    # Free plan has no preDeployCommand; the seed is idempotent (createMany skipDuplicates).
+    startCommand: npm run db:migrate:deploy --workspace=backend && npm run db:seed --workspace=backend && npm start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: foodies-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

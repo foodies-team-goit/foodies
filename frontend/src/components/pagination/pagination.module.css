@@ -1,0 +1,60 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin-top: 32px;
+
+  @media screen and (min-width: 375px) {
+    gap: 6px;
+  }
+
+  @media screen and (min-width: 768px) {
+    margin-top: 60px;
+  }
+}
+
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+
+  @media screen and (min-width: 375px) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.pageBtn:hover {
+  border-color: var(--color-gray);
+}
+
+.active {
+  border-color: var(--color-main);
+  font-weight: 700;
+}
+
+.ellipsis {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 40px;
+  padding-bottom: 10px;
+  color: var(--color-main);
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}

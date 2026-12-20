@@ -1,0 +1,49 @@
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.addItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.addIcon {
+  width: 20px;
+  height: 20px;
+}
+
+@media screen and (min-width: 768px) {
+  .addIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .selectItem {
+    grid-area: select;
+    margin-top: 60px;
+  }
+
+  .measureItem {
+    grid-area: measure;
+    margin-top: 60px;
+  }
+
+  .addItem {
+    grid-area: add;
+    margin-top: 40px;
+  }
+}
+
+.error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  letter-spacing: -0.02em;
+  color: var(--color-error);
+}
