@@ -9,6 +9,7 @@ import { Icon } from '@/components/icon/icon';
 import RecipeCard from '@/components/recipe-card';
 import Pagination from '@/components/pagination';
 import CustomSelect from '@/components/custom-select';
+import { Loader } from '@/components/loader';
 import css from './recipes.module.css';
 import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks';
 import { openAuthModal } from '@/redux/ui/ui-slice';
@@ -36,6 +37,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
 
   const [recipes, setRecipes] = useState<RecipeItem[]>([]);
   const [totalPages, setTotalPages] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -71,6 +73,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
   // isLoggedIn is a dependency: isFavorite in the response depends on the viewer.
   useEffect(() => {
     let ignore = false;
+    setIsLoading(true);
 
     catalogApi
       .getRecipes({ category, ingredient: ingredientId, area: areaId, page, limit: 12 })
@@ -83,6 +86,9 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         if (ignore) return;
         toast.error('Failed to fetch recipes');
         setTotalPages(1);
+      })
+      .finally(() => {
+        if (!ignore) setIsLoading(false);
       });
 
     return () => {
@@ -159,7 +165,9 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         </aside>
 
         <div className={css.content}>
-          {recipes?.length > 0 ? (
+          {isLoading ? (
+            <Loader label="Loading recipes..." />
+          ) : recipes?.length > 0 ? (
             <>
               <ul className={css.grid}>
                 {recipes.map((recipe) => (

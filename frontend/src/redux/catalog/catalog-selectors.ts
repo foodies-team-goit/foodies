@@ -6,6 +6,7 @@ export const selectAreas = (state: RootState) => state.catalog.areas;
 export const selectIngredients = (state: RootState) => state.catalog.ingredients;
 export const selectTestimonials = (state: RootState) => state.catalog.testimonials;
 export const selectCatalogLoading = (state: RootState) => state.catalog.isLoading;
+export const selectTestimonialsLoading = (state: RootState) => state.catalog.isTestimonialsLoading;
 export const selectCatalogError = (state: RootState) => state.catalog.error;
 
 export const selectIngredientOptions = createSelector([selectIngredients], (ingredients) =>

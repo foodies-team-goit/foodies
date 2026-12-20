@@ -1,7 +1,8 @@
 import { useRef, useState, PointerEvent } from 'react';
 import clsx from 'clsx';
 import { useAppSelector } from '@/hooks/redux-hooks';
-import { selectTestimonials } from '@/redux/catalog/catalog-selectors';
+import { selectTestimonials, selectTestimonialsLoading } from '@/redux/catalog/catalog-selectors';
+import { Loader } from '@/components/loader';
 import { SectionTitle, SubTitle } from '@/components/ui';
 import { Icon } from '@/components/icon/icon';
 import css from './testimonials.module.css';
@@ -10,6 +11,7 @@ const SWIPE_THRESHOLD = 50;
 
 const Testimonials = () => {
   const testimonials = useAppSelector(selectTestimonials);
+  const isLoading = useAppSelector(selectTestimonialsLoading);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -43,7 +45,15 @@ const Testimonials = () => {
     setDragOffset(0);
   };
 
-  if (testimonials.length === 0) return null;
+  if (testimonials.length === 0) {
+    if (!isLoading) return null;
+
+    return (
+      <section className={clsx('container', css.section)}>
+        <Loader label="Loading testimonials..." />
+      </section>
+    );
+  }
 
   const currentItem = testimonials[activeIndex] ?? testimonials[0];
 

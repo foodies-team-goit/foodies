@@ -13,6 +13,7 @@ export interface CatalogState {
   ingredients: IngredientItem[];
   testimonials: TestimonialItem[];
   isLoading: boolean;
+  isTestimonialsLoading: boolean;
   error: string | null;
 }
 
@@ -22,6 +23,7 @@ const initialState: CatalogState = {
   ingredients: [],
   testimonials: [],
   isLoading: false,
+  isTestimonialsLoading: false,
   error: null,
 };
 
@@ -61,8 +63,15 @@ const catalogSlice = createSlice({
       .addCase(fetchIngredients.rejected, (state, action) => {
         state.error = action.payload ?? 'Failed to load ingredients';
       })
+      .addCase(fetchTestimonials.pending, (state) => {
+        state.isTestimonialsLoading = true;
+      })
       .addCase(fetchTestimonials.fulfilled, (state, action) => {
+        state.isTestimonialsLoading = false;
         state.testimonials = action.payload;
+      })
+      .addCase(fetchTestimonials.rejected, (state) => {
+        state.isTestimonialsLoading = false;
       });
   },
 });

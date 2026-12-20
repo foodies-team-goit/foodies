@@ -4,7 +4,8 @@ import { SectionTitle, SubTitle } from '@/components/ui';
 import CategoryCard from '@/components/category-card';
 import css from './categories.module.css';
 import { useAppSelector } from '@/hooks/redux-hooks';
-import { selectCategories } from '@/redux/catalog/catalog-selectors';
+import { selectCatalogLoading, selectCategories } from '@/redux/catalog/catalog-selectors';
+import { Loader } from '@/components/loader';
 
 interface CategoriesProps {
   onSelectCategory: (id: string) => void;
@@ -33,6 +34,7 @@ const INITIAL_VISIBLE_COUNT = 11;
 const Categories = ({ onSelectCategory }: CategoriesProps) => {
   const [showAll, setShowAll] = useState(false);
   const categories = useAppSelector(selectCategories);
+  const isLoading = useAppSelector(selectCatalogLoading);
 
   const sortedCategories = useMemo(
     () =>
@@ -54,6 +56,8 @@ const Categories = ({ onSelectCategory }: CategoriesProps) => {
         <SectionTitle>{"CATEGORIES"}</SectionTitle>
         <SubTitle>{'Discover a limitless world of culinary possibilities and enjoy exquisite recipes that combine taste, style and the warm atmosphere of the kitchen.'}</SubTitle>
       </div>
+
+      {isLoading && <Loader label="Loading categories..." />}
 
       <ul className={css.grid}>
         {visibleCategories.map((category) => (
